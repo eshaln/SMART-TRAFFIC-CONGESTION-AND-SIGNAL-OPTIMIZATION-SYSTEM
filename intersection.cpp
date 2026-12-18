@@ -171,7 +171,7 @@ void insertPriority(Intersection inter) {
     priorityCount++;
 
     cout<<"Intersection added to priority queue"<<endl;
-    
+
 }
 void displayPriorityQueue() {
 
@@ -229,13 +229,26 @@ int main() {
                 analyzeIntersection();
                 break;
             case 5:
+                priorityCount = 0;
+
+                for (int i = 0; i < count; i++) {
+                    insertPriority(intersect[i]);
+                }
+
+                break;
+
+            case 6:
+                displayPriorityQueue();
+                break;
+
+            case 7:
                 cout<<"Exit"<<endl;
                 break;
             default:
                 cout<<"Invalid Choice"<<endl;
 
         }
-    }while (choice!=5);
+    }while (choice!=7);
 
 
 
