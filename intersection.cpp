@@ -34,6 +34,53 @@ class Intersection {
         cout<<"East : "<<east<<endl;
     }
 
+    int calculateTotalTraffic() {
+        return north + south + east + west;
+    }
+
+    void findBusiestDirection() {
+        int highest = north;
+        string direction = "North";
+
+        if (south > highest) {
+            highest = south;
+            direction = "South";
+        }
+
+        if (east > highest) {
+            highest = east;
+            direction = "East";
+        }
+
+        if (west > highest) {
+            highest = west;
+            direction = "West";
+        }
+
+        cout << "Busiest Direction: " << direction << endl;
+        cout << "Vehicles: " << highest << endl;
+    }
+
+
+    void classifyCongestion() {
+        int total = calculateTotalTraffic();
+
+        cout << "Total Vehicles: " << total << endl;
+
+        if (total <= 40) {
+            cout << "Congestion Level: Low" << endl;
+        }
+        else if (total <= 100) {
+            cout << "Congestion Level: Medium" << endl;
+        }
+        else if (total <= 160) {
+            cout << "Congestion Level: High" << endl;
+        }
+        else {
+            cout << "Congestion Level: Critical" << endl;
+        }
+    }
+
 };
 
 Intersection intersect[100];
