@@ -110,6 +110,9 @@ int main() {
                 display_all_Intersections();
                 break;
             case 3:
+                searchIntersection();
+                break;
+            case 4:
                 cout<<"Exit"<<endl;
                 break;
             default:
