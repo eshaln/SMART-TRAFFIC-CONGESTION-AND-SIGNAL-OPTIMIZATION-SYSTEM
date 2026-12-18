@@ -57,6 +57,18 @@ void addIntersection() {
     cout<<"Intersection added successfully"<<endl;
     
 }
+void display_all_Intersections() {
+    if (count==0) {
+        cout<<"No intersections found"<<endl;
+        return;
+
+    }
+    for (int i=0;i<count;i++) {
+        cout<<"\n---------------------------\n";
+        intersect[i].display_Traffic();
+
+    }
+}
 int main() {
     Intersection inter(101,22,34,45,12);
     cout<<"-----Traffic Management System-----"<<endl;
