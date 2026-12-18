@@ -94,7 +94,8 @@ int main() {
         cout<<"-----Traffic Management System-----"<<endl;
         cout<<"1.Add Intersection"<<endl;
         cout<<"2.Display all Intersections"<<endl;
-        cout<<"3.Exit"<<endl;
+        cout<<"3.Search Intersection"<<endl;
+        cout<<"4.Exit"<<endl;
         cout<<"Enter Choice : ";
         cin>>choice;
         switch(choice) {
