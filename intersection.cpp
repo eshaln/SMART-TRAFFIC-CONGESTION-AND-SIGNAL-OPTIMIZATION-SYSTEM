@@ -9,6 +9,14 @@ class Intersection {
     int west;
     int east;
 
+    Intersection() {
+        id=0;
+        north=0;
+        south=0;
+        west=0;
+        east=0;
+    }
+
     Intersection(int i,int n, int s, int w, int e) {
         id =i;
         north = n;
