@@ -82,6 +82,27 @@ class Intersection {
         }
     }
 
+    void optimizeSignalTiming() {
+        int total=calculateTotalTraffic();
+
+        if (total==0) {
+            cout<<"No traffic available for signal optimization!"<<endl;
+            return;
+        }
+        int cycleTime=120;
+        int northTime=(north*cycleTime)/total;
+        int southTime=(south*cycleTime)/total;
+        int westTime=(west*cycleTime)/total;
+        int eastTime=(east*cycleTime)/total;
+
+        cout<<"\n---Optimized Signal Timing---\n";
+        cout<<"North Green Time"<<northTime<<"seconds"<<endl;
+        cout<<"South Green Time"<<southTime<<"seconds"<<endl;
+        cout<<"East  Green Time"<<eastTime<<"seconds"<<endl;
+        cout<<"West Green Time "<<westTime<<"seconds"<<endl;
+        
+
+    }
 };
 
 Intersection intersect[100];
