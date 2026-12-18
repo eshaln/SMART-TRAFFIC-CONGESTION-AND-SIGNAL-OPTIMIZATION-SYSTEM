@@ -157,7 +157,22 @@ void analyzeIntersection() {
     }
 }
 
+// TRAFFIC PRIORITY QUEUE
+Intersection priorityQueue[100];
+int priorityCount = 0;
 
+void insertPriority(Intersection inter) {
+    int i=priorityCount-1;
+    while (i>=0 && priorityQueue[i].calculateTotalTraffic()<inter.calculateTotalTraffic()) {
+        priorityQueue[i+1] = priorityQueue[i];
+        i--;
+    }
+    priorityQueue[i+1] = inter;
+    priorityCount++;
+
+    cout<<"Intersection added to priority queue"<<endl;
+    
+}
 
 
 
