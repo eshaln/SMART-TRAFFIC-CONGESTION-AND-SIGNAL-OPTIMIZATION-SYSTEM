@@ -204,7 +204,9 @@ int main() {
         cout<<"2.Display all Intersections"<<endl;
         cout<<"3.Search Intersection"<<endl;
         cout<<"4.Analyze Intersection"<<endl;
-        cout<<"5.Exit"<<endl;
+        cout<<"5.Generate Traffic Priority Queue"<<endl;
+        cout<<"6.Display Traffic Priority Queue"<<endl;
+        cout<<"7.Exit"<<endl;
         cout<<"Enter Choice : ";
         cin>>choice;
         switch(choice) {
