@@ -69,6 +69,25 @@ void display_all_Intersections() {
 
     }
 }
+
+void searchIntersection() {
+    int searchID;
+    bool found=false;
+    cout<<"Enter Intersection ID : ";
+    cin>>searchID;
+
+    for (int i=0;i<count;i++) {
+        if (intersect[i].id == searchID) {
+            cout<<"Intersection Found"<<endl;
+            intersect[i].display_Traffic();
+            found=true;
+            break;
+        }
+    }
+    if (!found) {
+        cout<<"Intersection not found"<<endl;
+    }
+}
 int main() {
     int choice;
     do {
