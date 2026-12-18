@@ -173,6 +173,25 @@ void insertPriority(Intersection inter) {
     cout<<"Intersection added to priority queue"<<endl;
     
 }
+void displayPriorityQueue() {
+
+    if (priorityCount == 0) {
+        cout << "Priority queue is empty!" << endl;
+        return;
+    }
+
+    cout << "\n--- Traffic Priority Queue ---\n";
+
+    for (int i = 0; i < priorityCount; i++) {
+
+        cout << "\nPriority: " << i + 1 << endl;
+
+        priorityQueue[i].display_Traffic();
+
+        cout << "Total Traffic: "
+             << priorityQueue[i].calculateTotalTraffic() << endl;
+    }
+}
 
 
 
