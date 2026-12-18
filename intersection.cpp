@@ -55,7 +55,7 @@ void addIntersection() {
     count++;
 
     cout<<"Intersection added successfully"<<endl;
-    
+
 }
 void display_all_Intersections() {
     if (count==0) {
@@ -70,8 +70,36 @@ void display_all_Intersections() {
     }
 }
 int main() {
-    Intersection inter(101,22,34,45,12);
-    cout<<"-----Traffic Management System-----"<<endl;
-    inter.display_Traffic();
+    int choice;
+    do {
+        cout<<"-----Traffic Management System-----"<<endl;
+        cout<<"1.Add Intersection"<<endl;
+        cout<<"2.Display all Intersections"<<endl;
+        cout<<"3.Exit"<<endl;
+        cout<<"Enter Choice : ";
+        cin>>choice;
+        switch(choice) {
+            case 1:
+                if (count<100) {
+                    addIntersection();
+                }
+                else {
+                    cout<<"Intersection storage is full";
+                    break;
+                }
+            case 2:
+                display_all_Intersections();
+                break;
+            case 3:
+                cout<<"Exit"<<endl;
+                break;
+            default:
+                cout<<"Invalid Choice"<<endl;
+
+        }
+    }while (choice!=3);
+
+
+
     return 0;
 }
