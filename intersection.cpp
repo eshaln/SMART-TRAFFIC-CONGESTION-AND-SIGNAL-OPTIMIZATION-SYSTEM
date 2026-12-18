@@ -1,4 +1,5 @@
 #include <iostream>
+#include <string>
 using namespace std;
 
 class Intersection {
@@ -156,7 +157,7 @@ void analyzeIntersection() {
     }
 }
 
-}
+
 
 
 
@@ -168,13 +169,15 @@ int main() {
         cout<<"1.Add Intersection"<<endl;
         cout<<"2.Display all Intersections"<<endl;
         cout<<"3.Search Intersection"<<endl;
-        cout<<"4.Exit"<<endl;
+        cout<<"4.Analyze Intersection"<<endl;
+        cout<<"5.Exit"<<endl;
         cout<<"Enter Choice : ";
         cin>>choice;
         switch(choice) {
             case 1:
                 if (count<100) {
                     addIntersection();
+                    break;
                 }
                 else {
                     cout<<"Intersection storage is full";
@@ -187,13 +190,16 @@ int main() {
                 searchIntersection();
                 break;
             case 4:
+                analyzeIntersection();
+                break;
+            case 5:
                 cout<<"Exit"<<endl;
                 break;
             default:
                 cout<<"Invalid Choice"<<endl;
 
         }
-    }while (choice!=4);
+    }while (choice!=5);
 
 
 
