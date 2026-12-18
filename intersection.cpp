@@ -36,6 +36,27 @@ class Intersection {
 
 };
 
+Intersection intersect[100];
+int count=0;
+
+void addIntersection() {
+    int id,n,s,w,e;
+    cout<<"Enter Intersection ID : ";
+    cin>>id;
+    cout<<"Enter North Traffic : ";
+    cin>>n;
+    cout<<"Enter South Traffic : ";
+    cin>>s;
+    cout<<"Enter West Traffic : ";
+    cin>>w;
+    cout<<"Enter East Traffic : ";
+    cin>>e;
+    intersect[count]=Intersection(id,n,s,w,e);
+    count++;
+
+    cout<<"Intersection added successfully"<<endl;
+    
+}
 int main() {
     Intersection inter(101,22,34,45,12);
     cout<<"-----Traffic Management System-----"<<endl;
