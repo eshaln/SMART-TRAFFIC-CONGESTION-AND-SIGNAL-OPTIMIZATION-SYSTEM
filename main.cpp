@@ -23,7 +23,9 @@ int main() {
         cout<<"10.Give Emergency Vehicle Priority"<<endl;
         cout<<"11.Add Edges"<<endl;
         cout<<"12.Display Graph"<<endl;
-        cout<<"13.Exit"<<endl;
+        cout<<"13.BFS Traversal"<<endl;
+        cout<<"14.Exit"<<endl;
+
         cout<<"Enter Choice : ";
         cin>>choice;
         switch(choice) {
@@ -92,7 +94,21 @@ int main() {
                 }
                 break;
 
+
             case 13:
+                if (count == 0) {
+                    cout << "No intersections available!" << endl;
+                    break;
+                }
+
+                int start;
+
+                cout << "Enter Starting Intersection ID: ";
+                cin >> start;
+
+                roadNetwork.BFS(start);
+                break;
+            case 14:
                 cout<<"Exit"<<endl;
                 break;
             default:
