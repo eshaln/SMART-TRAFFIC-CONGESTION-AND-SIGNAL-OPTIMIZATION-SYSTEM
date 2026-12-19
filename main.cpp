@@ -88,10 +88,10 @@ int main() {
 
             case 12:
                 if (count==0) {
-                    cout<<"No intersections available"<<endl;
+                    cout<<"No intersections available!"<<endl;
                 }
                 else {
-                    roadNetwork.displayGraph();
+                    roadNetwork.display();
                 }
                 break;
 
@@ -114,13 +114,16 @@ int main() {
                     cout << "No intersections available!" << endl;
                     break;
                 }
-              
                 cout<<"Enter Starting Intersection ID: ";
                 cin >> start;
-                roadNetwork.BFS(start);
+                roadNetwork.DFS(start);
                 break;
 
             case 15:
+                generateTrafficReport();
+                break;
+
+            case 16:
                 cout<<"Exit"<<endl;
                 break;
 
@@ -128,7 +131,7 @@ int main() {
                 cout<<"Invalid Choice"<<endl;
 
         }
-    }while (choice!=13);
+    }while (choice!=16);
 
 
 
