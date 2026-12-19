@@ -19,6 +19,8 @@ public:
     void addEdge(int source, int destination);
     void displayGraph();
     void BFS(int start);
+    void DFS(int start);
+    void DFS_Visit(int index, bool visited[]);
 };
 
 #endif
