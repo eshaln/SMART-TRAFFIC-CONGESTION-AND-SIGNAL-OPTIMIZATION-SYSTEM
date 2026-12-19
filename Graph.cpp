@@ -1,12 +1,8 @@
 #include<iostream>
 #include "Graph.h"
+#include "intersection.h"
 using namespace std;
 
-struct Node {
-    int destination;
-    Node * next;
-
-};
 Graph::Graph(int v) {
     vertices=v;
 
@@ -16,34 +12,48 @@ Graph::Graph(int v) {
     }
 }
 void Graph::addEdge(int source, int destination) {
-    if (source<0 || source>=vertices || destination<0 || destination>=vertices) {
-        cout<<"\n Invalid intersection!"<<endl;
+    int sourceIndex = -1;
+    int destinationIndex = -1;
+
+
+    for (int i = 0; i < count; i++) {
+        if (intersect[i].id == source) {
+            sourceIndex = i;
+        }
+
+        if (intersect[i].id == destination) {
+            destinationIndex = i;
+        }
+    }
+
+    if (sourceIndex == -1 || destinationIndex == -1) {
+        cout << "Invalid Intersection ID!" << endl;
         return;
     }
 
-    Node * newNode = new Node();
-    newNode->destination=destination;
-    newNode->next=head[source];
-    head[source]=newNode;
+    // Create connection from source to destination
+    Node* newNode = new Node;
+    newNode->destinationID = destination;
+    newNode->next = head[sourceIndex];
+    head[sourceIndex] = newNode;
 
-    //For an undirected Graph
-    Node* newNode2=new Node;
-    newNode2->destination=destination;
-    newNode2->next=head[destination];
-    head[destination]=newNode2;
+    // Create reverse connection
+    Node* newNode2 = new Node;
+    newNode2->destinationID = source;
+    newNode2->next = head[destinationIndex];
+    head[destinationIndex] = newNode2;
 
-    cout<< "Connection added successfully"<<endl;
-
+    cout << "Road connection added successfully!" << endl;
 }
 
-void Graph::display() {
-    cout<<"\n ----INTERSECTION CONNECTIONS ---- \n"<<endl;
-    for(int i=0;i<vertices;i++) {
-        cout<<"Intersection "<<i<< "->" <<endl;
+void Graph::displayGraph() {
+    cout<<"\n ----Road Network ---- \n"<<endl;
+    for(int i=0;i<count;i++) {
+        cout<<"Intersection "<<intersect[i].id<< "->" <<endl;
 
         Node * temp=head[i];
         while(temp!=NULL) {
-            cout<<temp->destination<< "->"<<endl;
+            cout<<temp->destinationID<< "->"<<endl;
             temp=temp->next;
         }
         cout<<"NULL"<<endl;
