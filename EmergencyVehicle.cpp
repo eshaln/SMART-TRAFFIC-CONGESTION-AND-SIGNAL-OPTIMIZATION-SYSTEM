@@ -3,142 +3,134 @@
 using namespace std;
 
 class EmergencyVehicle {
-    public:
+public:
     int vehicleID;
     int intersectionID;
     string vehicleType;
     string direction;
 
     EmergencyVehicle() {
-        vehicleID=0;
-        intersectionID=0;
+        vehicleID = 0;
+        intersectionID = 0;
         vehicleType = "";
         direction = "";
     }
-    EmergencyVehicle(int v,int i,string type,string d){
-        vehicleID=v;
-        intersectionID=i;
-        vehicleType=type;
-        direction=d;
-    }
-    void display() {
-        cout<<"Vehicle ID: "<<vehicleID<<endl;
-        cout<<"Intersection ID: "<<intersectionID<<endl;
-        cout<<"Vehicle Type: "<<vehicleType<<endl;
-        cout<<"Direction: "<<direction<<endl;
 
+    EmergencyVehicle(int v, int i, string type, string d) {
+        vehicleID = v;
+        intersectionID = i;
+        vehicleType = type;
+        direction = d;
+    }
+
+    void display() {
+        cout << "Vehicle ID: " << vehicleID << endl;
+        cout << "Intersection ID: " << intersectionID << endl;
+        cout << "Vehicle Type: " << vehicleType << endl;
+        cout << "Direction: " << direction << endl;
     }
 };
+
 EmergencyVehicle emergencyVehicle[100];
-int emergencyCount=0;
+int emergencyCount = 0;
 
 void registerEmergencyVehicle() {
-    int vehicleID,intersectionID;
-    string vehicleType,direction;
+    int vehicleID, intersectionID;
+    string vehicleType, direction;
 
-    cout<<"Enter Emergency Vehicle ID: ";
-    cin>>vehicleID;
+    cout << "Enter Emergency Vehicle ID: ";
+    cin >> vehicleID;
 
     for (int i = 0; i < emergencyCount; i++) {
-
         if (emergencyVehicle[i].vehicleID == vehicleID) {
             cout << "Emergency Vehicle ID already exists!" << endl;
             return;
         }
-        if (vehicleID <=0) {
-            cout<<"Invalid Emergency Vehicle ID"<<endl;
+        if (vehicleID <= 0) {
+            cout << "Invalid Emergency Vehicle ID" << endl;
             return;
         }
     }
 
-    cout<<"Enter Vehicle Type  (Ambulance/FireTruck/Police) :";
-    cin>>vehicleType;
+    cout << "Enter Vehicle Type  (Ambulance/FireTruck/Police) :";
+    cin >> vehicleType;
 
     if (vehicleType != "Ambulance" &&
         vehicleType != "FireTruck" &&
         vehicleType != "Police") {
-
         cout << "Invalid Vehicle Type!" << endl;
         return;
     }
 
-    cout<<"Enter Intersection ID: ";
-    cin>>intersectionID;
+    cout << "Enter Intersection ID: ";
+    cin >> intersectionID;
 
 
-    bool found=false;
+    bool found = false;
 
 
-    for (int i=0;i<count;i++) {
+    for (int i = 0; i < count; i++) {
         if (intersect[i].id == intersectionID) {
-            cout<<"Intersection Found"<<endl;
-            found=true;
+            cout << "Intersection Found" << endl;
+            found = true;
             break;
         }
     }
     if (!found) {
-        cout<<"Intersection not found"<<endl;
+        cout << "Intersection not found" << endl;
         return;
     }
-    cout<<"Enter Direction(North/South/West/East) :";
-    cin>>direction;
+    cout << "Enter Direction(North/South/West/East) :";
+    cin >> direction;
 
     if (direction != "North" &&
-    direction != "South" &&
-    direction != "West" &&
-    direction != "East") {
-
+        direction != "South" &&
+        direction != "West" &&
+        direction != "East") {
         cout << "Invalid Direction!" << endl;
         return;
     }
 
-    emergencyVehicle[emergencyCount]=EmergencyVehicle(vehicleID,intersectionID,vehicleType,direction);
+    emergencyVehicle[emergencyCount] = EmergencyVehicle(vehicleID, intersectionID, vehicleType, direction);
     emergencyCount++;
 
-    cout<<"Emergency Vehicle Registered Successfully"<<endl;
-
+    cout << "Emergency Vehicle Registered Successfully" << endl;
 }
 
 void displayEmergencyVehicle() {
-    if (emergencyCount==0) {
-        cout<<"Emergency Vehicle Not Found"<<endl;
+    if (emergencyCount == 0) {
+        cout << "Emergency Vehicle Not Found" << endl;
         return;
     }
-    cout<<"\n--- Registered Emergency Vehicle ---\n"<<endl;
-    for (int i=0;i< emergencyCount;i++) {
-        cout<<"----------------------------------\n"<<endl;
+    cout << "\n--- Registered Emergency Vehicle ---\n" << endl;
+    for (int i = 0; i < emergencyCount; i++) {
+        cout << "----------------------------------\n" << endl;
         emergencyVehicle[i].display();
-        cout<<endl;
+        cout << endl;
     }
-
 }
 
 void giveEmergencyPriority() {
     int vehicleID;
-    bool found=false;
+    bool found = false;
 
-    cout<<"Enter Emergency vehicle ID:";
-    cin>>vehicleID;
+    cout << "Enter Emergency vehicle ID:";
+    cin >> vehicleID;
 
-    for (int i=0;i<emergencyCount;i++) {
-        if (emergencyVehicle[i].vehicleID==vehicleID) {
+    for (int i = 0; i < emergencyCount; i++) {
+        if (emergencyVehicle[i].vehicleID == vehicleID) {
+            cout << "\n --- EMERGENCY PRIORITY ---\n" << endl;
+            cout << "Intersection :" << emergencyVehicle[i].intersectionID << endl;
+            cout << "Priority Direction:" << emergencyVehicle[i].direction << endl;
+            cout << "Emergency Vehicle :" << emergencyVehicle[i].vehicleType << endl;
 
-            cout<<"\n --- EMERGENCY PRIORITY ---\n"<<endl;
-            cout<<"Intersection :"<< emergencyVehicle[i].intersectionID<<endl;
-            cout<<"Priority Direction:"<< emergencyVehicle[i].direction<<endl;
-            cout<<"Emergency Vehicle :"<<emergencyVehicle[i].vehicleType<<endl;
+            cout << "Signal Status: GREEN (EMERGENCY PRIORITY)" << endl;
 
-            cout<<"Signal Status: GREEN (EMERGENCY PRIORITY)"<< endl;
-
-            found=true;
+            found = true;
             break;
-
-
         }
     }
     if (!found) {
-        cout<<"Emergency vehicle not found "<<endl;
+        cout << "Emergency vehicle not found " << endl;
     }
 }
-
-

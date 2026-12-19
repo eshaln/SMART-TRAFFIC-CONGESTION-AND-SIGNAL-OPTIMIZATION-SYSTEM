@@ -4,13 +4,14 @@
 using namespace std;
 
 Graph::Graph(int v) {
-    vertices=v;
+    vertices = v;
 
-    head=new Node*[vertices];
-    for(int i=0;i<vertices;i++) {
-        head[i]=NULL;
+    head = new Node *[vertices];
+    for (int i = 0; i < vertices; i++) {
+        head[i] = NULL;
     }
 }
+
 void Graph::addEdge(int source, int destination) {
     int sourceIndex = -1;
     int destinationIndex = -1;
@@ -37,10 +38,9 @@ void Graph::addEdge(int source, int destination) {
     }
 
     // Checking if road already exists
-    Node* temp = head[sourceIndex];
+    Node *temp = head[sourceIndex];
 
     while (temp != NULL) {
-
         if (temp->destinationID == destination) {
             cout << "Road already exists!" << endl;
             return;
@@ -50,13 +50,13 @@ void Graph::addEdge(int source, int destination) {
     }
 
     // Create connection from source to destination
-    Node* newNode = new Node;
+    Node *newNode = new Node;
     newNode->destinationID = destination;
     newNode->next = head[sourceIndex];
     head[sourceIndex] = newNode;
 
     // Create reverse connection
-    Node* newNode2 = new Node;
+    Node *newNode2 = new Node;
     newNode2->destinationID = source;
     newNode2->next = head[destinationIndex];
     head[destinationIndex] = newNode2;
@@ -65,52 +65,48 @@ void Graph::addEdge(int source, int destination) {
 }
 
 void Graph::display() {
-    cout<<"\n ----Road Network ---- \n"<<endl;
-    for(int i=0;i<count;i++) {
-        cout<<"Intersection "<<intersect[i].id<< "->" <<endl;
+    cout << "\n ----Road Network ---- \n" << endl;
+    for (int i = 0; i < count; i++) {
+        cout << "Intersection " << intersect[i].id << "->" << endl;
 
-        Node * temp=head[i];
-        while(temp!=NULL) {
-            cout<<temp->destinationID<< "->"<<endl;
-            temp=temp->next;
+        Node *temp = head[i];
+        while (temp != NULL) {
+            cout << temp->destinationID << "->" << endl;
+            temp = temp->next;
         }
-        cout<<"NULL"<<endl;
+        cout << "NULL" << endl;
     }
-
 }
 
-void Graph:: BFS(int start) {
-    int startIndex=-1;
+void Graph::BFS(int start) {
+    int startIndex = -1;
 
-    for(int i=0;i<count;i++) {
-        if(intersect[i].id == start) {
+    for (int i = 0; i < count; i++) {
+        if (intersect[i].id == start) {
             startIndex = i;
             break;
-
         }
     }
-    if(startIndex == -1) {
+    if (startIndex == -1) {
         cout << "Invalid Intersection ID!" << endl;
         return;
     }
-    bool visited[100]={false};
+    bool visited[100] = {false};
     int queue[100];
-    int front=0;
-    int rear=-1;
+    int front = 0;
+    int rear = -1;
 
     //Insert starting intersection
-    queue[++rear]=startIndex;
-    visited[startIndex]=true;
-    cout<<"BFS Traversals"<<endl;
-    while(front<=rear) {
-
-        int current=queue[front];
+    queue[++rear] = startIndex;
+    visited[startIndex] = true;
+    cout << "BFS Traversals" << endl;
+    while (front <= rear) {
+        int current = queue[front];
         front++;
-        cout<<intersect[current].id<<" ";
+        cout << intersect[current].id << " ";
 
-        Node* temp=head[current];
-        while(temp!=NULL) {
-
+        Node *temp = head[current];
+        while (temp != NULL) {
             int neighbourIndex = -1;
 
             // Find neighbour's index
@@ -123,10 +119,8 @@ void Graph:: BFS(int start) {
 
             // Add unvisited neighbour to queue
             if (neighbourIndex != -1 && !visited[neighbourIndex]) {
-
                 queue[++rear] = neighbourIndex;
                 visited[neighbourIndex] = true;
-
             }
 
             temp = temp->next;
@@ -137,11 +131,10 @@ void Graph:: BFS(int start) {
 }
 
 void Graph::DFS_Visit(int index, bool visited[]) {
-
-    visited[index]=true;
-    cout<<intersect[index].id<<" ";
-    Node* temp=head[index];
-    while(temp!=NULL) {
+    visited[index] = true;
+    cout << intersect[index].id << " ";
+    Node *temp = head[index];
+    while (temp != NULL) {
         int neighbourIndex = -1;
         for (int i = 0; i < count; i++) {
             if (intersect[i].id == temp->destinationID) {
@@ -151,27 +144,26 @@ void Graph::DFS_Visit(int index, bool visited[]) {
         }
         if (neighbourIndex != -1 && !visited[neighbourIndex]) {
             DFS_Visit(neighbourIndex, visited);
-
         }
         temp = temp->next;
     }
 }
 
 void Graph::DFS(int start) {
-    int startIndex=-1;
-    for(int i=0;i<count;i++) {
-        if(intersect[i].id == start) {
+    int startIndex = -1;
+    for (int i = 0; i < count; i++) {
+        if (intersect[i].id == start) {
             startIndex = i;
             break;
         }
     }
-    if(startIndex == -1) {
+    if (startIndex == -1) {
         cout << "Invalid Intersection ID!" << endl;
         return;
     }
-    bool visited[100]={false};
-    cout<<"DFS Traversals"<<endl;
+    bool visited[100] = {false};
+    cout << "DFS Traversals" << endl;
     DFS_Visit(startIndex, visited);
 
-    cout<<endl;
+    cout << endl;
 }

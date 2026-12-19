@@ -150,7 +150,7 @@ void display_all_Intersections() {
     if (count==0) {
         cout<<"No intersections found"<<endl;
         return;
-
+i
     }
     for (int i=0;i<count;i++) {
         cout<<"\n---------------------------\n";
