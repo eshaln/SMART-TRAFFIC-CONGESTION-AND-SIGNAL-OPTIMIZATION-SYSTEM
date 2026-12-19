@@ -4,14 +4,20 @@
 #include <iostream>
 using namespace std;
 
+struct Node {
+    int destination;
+    Node* next;
+};
+
 class Graph {
 public:
-    int vertices; //stores the number of intersections in the graph
+    int vertices;
+    Node** head;
 
-    Graph(int v);//constructor which initializes the graph
+    Graph(int v);
 
-    void addEdge(int source, int destination);//connects two intersections
-    void displayGraph();// displays all intersections 
+    void addEdge(int source, int destination);
+    void displayGraph();
 };
 
 #endif
