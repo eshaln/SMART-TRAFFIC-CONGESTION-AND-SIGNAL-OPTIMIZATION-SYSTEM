@@ -116,3 +116,43 @@ void Graph:: BFS(int start) {
 
     cout << endl;
 }
+
+void Graph::DFS_Visit(int index, bool visited[]) {
+
+    visited[index]=true;
+    cout<<intersect[index].id<<" ";
+    Node* temp=head[index];
+    while(temp!=NULL) {
+        int neighbourIndex = -1;
+        for (int i = 0; i < count; i++) {
+            if (intersect[i].id == temp->destinationID) {
+                neighbourIndex = i;
+                break;
+            }
+        }
+        if (neighbourIndex != -1 && !visited[neighbourIndex]) {
+            DFS_Visit(neighbourIndex, visited);
+
+        }
+        temp = temp->next;
+    }
+}
+
+void Graph::DFS(int start) {
+    int startIndex=-1;
+    for(int i=0;i<count;i++) {
+        if(intersect[i].id == start) {
+            startIndex = i;
+            break;
+        }
+    }
+    if(startIndex == -1) {
+        cout << "Invalid Intersection ID!" << endl;
+        return;
+    }
+    bool visited[100]={false};
+    cout<<"DFS Traversals"<<endl;
+    DFS_Visit(startIndex, visited);
+
+    cout<<endl;
+}
