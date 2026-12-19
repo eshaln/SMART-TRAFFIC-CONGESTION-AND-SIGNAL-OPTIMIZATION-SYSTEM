@@ -24,8 +24,9 @@ int main() {
         cout<<"11.Add Edges"<<endl;
         cout<<"12.Display Graph"<<endl;
         cout<<"13.BFS Traversal"<<endl;
-        cout<<"15.DFS Traversals"<<endl;
-        cout<<"14.Exit"<<endl;
+        cout<<"14.DFS Traversals"<<endl;
+        cout<<"15.Generate Traffic Report"<<endl;
+        cout<<"16.Exit"<<endl;
 
         cout<<"Enter Choice : ";
         cin>>choice;
@@ -96,7 +97,7 @@ int main() {
                 break;
 
 
-            case 13:
+            case 13: {
                 if (count == 0) {
                     cout << "No intersections available!" << endl;
                     break;
@@ -109,16 +110,18 @@ int main() {
 
                 roadNetwork.BFS(start);
                 break;
-            case 14:
+            }
+            case 14: {
                 if (count == 0) {
                     cout << "No intersections available!" << endl;
                     break;
                 }
+                int start;
                 cout<<"Enter Starting Intersection ID: ";
                 cin >> start;
                 roadNetwork.DFS(start);
                 break;
-
+            }
             case 15:
                 generateTrafficReport();
                 break;
