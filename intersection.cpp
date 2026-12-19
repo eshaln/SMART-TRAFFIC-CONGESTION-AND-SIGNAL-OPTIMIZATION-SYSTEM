@@ -134,6 +134,12 @@ void addIntersection() {
     cin>>w;
     cout<<"Enter East Traffic : ";
     cin>>e;
+
+    if (n < 0 || s < 0 || w < 0 || e < 0) {
+        cout << "Traffic values cannot be negative!" << endl;
+        return;
+    }
+    
     intersect[count]=Intersection(id,n,s,w,e);
     count++;
 
