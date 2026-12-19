@@ -5,7 +5,7 @@
 using namespace std;
 
 struct Node {
-    int destination;
+    int destinationID;
     Node* next;
 };
 
@@ -18,6 +18,7 @@ public:
 
     void addEdge(int source, int destination);
     void displayGraph();
+    void BFS(int start);
 };
 
 #endif
