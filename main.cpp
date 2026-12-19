@@ -18,7 +18,9 @@ int main() {
         cout<<"8.Register Emergency Vehicle"<<endl;
         cout<<"9.Display Emergency Vehicles"<<endl;
         cout<<"10.Give Emergency Vehicle Priority"<<endl;
-        cout<<"11.Exit"<<endl;
+        cout<<"11.Add Edges"<<endl;
+        cout<<"12.Display Graph"<<endl;
+        cout<<"13.Exit"<<endl;
         cout<<"Enter Choice : ";
         cin>>choice;
         switch(choice) {
