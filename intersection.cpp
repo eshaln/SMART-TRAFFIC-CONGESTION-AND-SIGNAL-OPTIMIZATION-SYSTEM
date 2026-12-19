@@ -139,7 +139,7 @@ void addIntersection() {
         cout << "Traffic values cannot be negative!" << endl;
         return;
     }
-    
+
     intersect[count]=Intersection(id,n,s,w,e);
     count++;
 

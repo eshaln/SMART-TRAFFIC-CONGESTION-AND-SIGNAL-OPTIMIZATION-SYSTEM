@@ -26,7 +26,7 @@ int main() {
         cout<<"13.BFS Traversal"<<endl;
         cout<<"14.DFS Traversals"<<endl;
         cout<<"15.Generate Traffic Report"<<endl;
-        cout<<"16.Exit"<<endl;
+        cout<<"16.Exit";
 
         cout<<"Enter Choice : ";
         cin>>choice;

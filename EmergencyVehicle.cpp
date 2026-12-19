@@ -38,17 +38,29 @@ void registerEmergencyVehicle() {
 
     cout<<"Enter Emergency Vehicle ID: ";
     cin>>vehicleID;
-    
+
     for (int i = 0; i < emergencyCount; i++) {
 
         if (emergencyVehicle[i].vehicleID == vehicleID) {
             cout << "Emergency Vehicle ID already exists!" << endl;
             return;
         }
+        if (vehicleID <=0) {
+            cout<<"Invalid Emergency Vehicle ID"<<endl;
+            return;
+        }
     }
 
     cout<<"Enter Vehicle Type  (Ambulance/FireTruck/Police) :";
     cin>>vehicleType;
+
+    if (vehicleType != "Ambulance" &&
+        vehicleType != "FireTruck" &&
+        vehicleType != "Police") {
+
+        cout << "Invalid Vehicle Type!" << endl;
+        return;
+    }
 
     cout<<"Enter Intersection ID: ";
     cin>>intersectionID;
@@ -70,6 +82,15 @@ void registerEmergencyVehicle() {
     }
     cout<<"Enter Direction(North/South/West/East) :";
     cin>>direction;
+
+    if (direction != "North" &&
+    direction != "South" &&
+    direction != "West" &&
+    direction != "East") {
+
+        cout << "Invalid Direction!" << endl;
+        return;
+    }
 
     emergencyVehicle[emergencyCount]=EmergencyVehicle(vehicleID,intersectionID,vehicleType,direction);
     emergencyCount++;
