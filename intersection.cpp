@@ -214,7 +214,25 @@ void displayPriorityQueue() {
     }
 }
 
+void signalOptmization() {
+    int searchID;
+    bool found =false;
 
+    cout<<"Enter Intersection ID:";
+    cin>>searchID;
+
+    for (int i=0;i<count;i++) {
+        if (intersect[i].id == searchID) {
+            intersect[i].optimizeSignalTiming();
+            found=true;
+            break;
+
+        }
+    }
+    if (!found) {
+        cout<<"Intersection not found"<<endl;
+    }
+}
 
 
 int main() {
