@@ -92,7 +92,7 @@ void giveEmergencyPriority() {
     for (int i=0;i<emergencyCount;i++) {
         if (emergencyVehicle[i].vehicleID==vehicleID) {
 
-            cout<<"\n ---EMERGENCY PRIORITY ---\n"<<endl;
+            cout<<"\n --- EMERGENCY PRIORITY ---\n"<<endl;
             cout<<"Intersection :"<< emergencyVehicle[i].intersectionID<<endl;
             cout<<"Priority Direction:"<< emergencyVehicle[i].direction<<endl;
             cout<<"Emergency Vehicle :"<<emergencyVehicle[i].vehicleType<<endl;
