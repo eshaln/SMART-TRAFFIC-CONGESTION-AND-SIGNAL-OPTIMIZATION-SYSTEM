@@ -60,3 +60,59 @@ void Graph::displayGraph() {
     }
 
 }
+
+void Graph:: BFS(int start) {
+    int startIndex=-1;
+
+    for(int i=0;i<count;i++) {
+        if(intersect[i].id == start) {
+            startIndex = i;
+            break;
+
+        }
+    }
+    if(startIndex == -1) {
+        cout << "Invalid Intersection ID!" << endl;
+        return;
+    }
+    bool visited[100]={false};
+    int queue[100];
+    int front=0;
+    int rear=-1;
+
+    //Insert starting intersection
+    queue[++rear]=startIndex;
+    visited[startIndex]=true;
+    cout<<"BFS Traversals"<<endl;
+    while(front<=rear) {
+
+        int current=queue[front];
+        cout<<intersect[current].id<<" ";
+
+        Node* temp=head[current];
+        while(temp!=NULL) {
+
+            int neighbourIndex = -1;
+
+            // Find neighbour's index
+            for (int i = 0; i < count; i++) {
+                if (intersect[i].id == temp->destinationID) {
+                    neighbourIndex = i;
+                    break;
+                }
+            }
+
+            // Add unvisited neighbour to queue
+            if (neighbourIndex != -1 && !visited[neighbourIndex]) {
+
+                queue[++rear] = neighbourIndex;
+                visited[neighbourIndex] = true;
+
+            }
+
+            temp = temp->next;
+        }
+    }
+
+    cout << endl;
+}
