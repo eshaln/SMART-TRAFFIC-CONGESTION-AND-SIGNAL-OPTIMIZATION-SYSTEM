@@ -46,7 +46,7 @@ void Graph::addEdge(int source, int destination) {
     cout << "Road connection added successfully!" << endl;
 }
 
-void Graph::displayGraph() {
+void Graph::display() {
     cout<<"\n ----Road Network ---- \n"<<endl;
     for(int i=0;i<count;i++) {
         cout<<"Intersection "<<intersect[i].id<< "->" <<endl;
