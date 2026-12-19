@@ -45,8 +45,6 @@ void registerEmergencyVehicle() {
     cout<<"Enter Intersection ID: ";
     cin>>intersectionID;
 
-    cout<<"Enter Direction(North/South/West/East) :";
-    cin>>direction;
 
     bool found=false;
 
@@ -60,7 +58,11 @@ void registerEmergencyVehicle() {
     }
     if (!found) {
         cout<<"Intersection not found"<<endl;
+        return;
     }
+    cout<<"Enter Direction(North/South/West/East) :";
+    cin>>direction;
+
     emergencyVehicle[emergencyCount]=EmergencyVehicle(vehicleID,intersectionID,vehicleType,direction);
     emergencyCount++;
 
