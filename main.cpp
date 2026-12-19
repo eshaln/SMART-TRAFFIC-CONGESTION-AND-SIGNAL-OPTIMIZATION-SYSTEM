@@ -1,11 +1,14 @@
 
 #include <iostream>
 #include "intersection.h"
+#include "EmergencyVehicle.h"
+#include "Graph.h"
 using namespace std;
 
 
 int main() {
     int choice;
+    Graph roadNetwork(100);
     do {
         cout<<"-----Traffic Management System-----"<<endl;
         cout<<"1.Add Intersection"<<endl;
@@ -56,8 +59,6 @@ int main() {
             case 7:
                 signalOptmization();
                 break;
-
-
             case 8:
                 registerEmergencyVehicle();
                 break;
@@ -68,13 +69,37 @@ int main() {
                 giveEmergencyPriority();
                 break;
             case 11:
+                if (count<2) {
+                    cout<<"Add at least two intersections first"<<endl;
+                    break;
+                }
+               int source,destination;
+
+                cout<<"Enter Source Intersection ID:";
+                cin>>source;
+                cout<<"Enter Destination Intersection ID:";
+                cin>>destination;
+
+                roadNetwork.addEdge(source,destination);
+                break;
+
+            case 12:
+                if (count==0) {
+                    cout<<"No intersections available"<<endl;
+                }
+                else {
+                    roadNetwork.displayGraph();
+                }
+                break;
+
+            case 13:
                 cout<<"Exit"<<endl;
                 break;
             default:
                 cout<<"Invalid Choice"<<endl;
 
         }
-    }while (choice!=8);
+    }while (choice!=13);
 
 
 
