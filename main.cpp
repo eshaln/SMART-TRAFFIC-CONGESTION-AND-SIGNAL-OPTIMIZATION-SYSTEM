@@ -57,6 +57,15 @@ int main() {
 
 
             case 8:
+                registerEmergencyVehicle();
+                break;
+            case 9:
+                displayEmergencyVehicle();
+                break;
+            case 10:
+                giveEmergencyPriority();
+                break;
+            case 11:
                 cout<<"Exit"<<endl;
                 break;
             default:
