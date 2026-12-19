@@ -109,9 +109,23 @@ Intersection intersect[100];
 int count=0;
 
 void addIntersection() {
+
+    if (count >= 100) {
+        cout << "Maximum intersection limit reached!" << endl;
+        return;
+    }
+
     int id,n,s,w,e;
     cout<<"Enter Intersection ID : ";
     cin>>id;
+
+    for (int i = 0; i < count; i++) {
+
+        if (intersect[i].id == id) {
+            cout << "Intersection ID already exists!" << endl;
+            return;
+        }
+    }
     cout<<"Enter North Traffic : ";
     cin>>n;
     cout<<"Enter South Traffic : ";
