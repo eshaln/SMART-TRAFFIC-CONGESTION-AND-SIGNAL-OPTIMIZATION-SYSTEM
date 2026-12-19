@@ -26,9 +26,27 @@ void Graph::addEdge(int source, int destination) {
         }
     }
 
+
     if (sourceIndex == -1 || destinationIndex == -1) {
         cout << "Invalid Intersection ID!" << endl;
         return;
+    }
+    if (source == destination) {
+        cout << "An intersection cannot connect to itself!" << endl;
+        return;
+    }
+
+    // Checking if road already exists
+    Node* temp = head[sourceIndex];
+
+    while (temp != NULL) {
+
+        if (temp->destinationID == destination) {
+            cout << "Road already exists!" << endl;
+            return;
+        }
+
+        temp = temp->next;
     }
 
     // Create connection from source to destination
