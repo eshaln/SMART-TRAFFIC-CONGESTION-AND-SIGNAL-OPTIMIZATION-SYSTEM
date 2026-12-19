@@ -245,6 +245,7 @@ int main() {
         cout<<"4.Analyze Intersection"<<endl;
         cout<<"5.Generate Traffic Priority Queue"<<endl;
         cout<<"6.Display Traffic Priority Queue"<<endl;
+        cout<<"8.Optimize Traffic Signals "<<endl;
         cout<<"7.Exit"<<endl;
         cout<<"Enter Choice : ";
         cin>>choice;
@@ -279,15 +280,19 @@ int main() {
             case 6:
                 displayPriorityQueue();
                 break;
-
             case 7:
+                signalOptmization();
+                break;
+
+
+            case 8:
                 cout<<"Exit"<<endl;
                 break;
             default:
                 cout<<"Invalid Choice"<<endl;
 
         }
-    }while (choice!=7);
+    }while (choice!=8);
 
 
 
