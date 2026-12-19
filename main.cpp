@@ -15,7 +15,10 @@ int main() {
         cout<<"5.Generate Traffic Priority Queue"<<endl;
         cout<<"6.Display Traffic Priority Queue"<<endl;
         cout<<"7.Optimize Traffic Signals "<<endl;
-        cout<<"8.Exit"<<endl;
+        cout<<"8.Register Emergency Vehicle"<<endl;
+        cout<<"9.Display Emergency Vehicles"<<endl;
+        cout<<"10.Give Emergency Vehicle Priority"<<endl;
+        cout<<"11.Exit"<<endl;
         cout<<"Enter Choice : ";
         cin>>choice;
         switch(choice) {
