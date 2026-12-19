@@ -234,4 +234,77 @@ void signalOptmization() {
     }
 }
 
+void generateTrafficReport() {
+    if (count==0) {
+        cout<<"No intersection available!"<<endl;
+        return;
+    }
+
+    int totalTraffic=0;
+    int busiestTraffic=-1;
+    int leastTraffic=999999;
+
+    int busiestID=0;
+    int leastBusyID=0;
+
+    int low = 0;
+    int medium = 0;
+    int high = 0;
+    int critical = 0;
+
+    for (int i=0;i<count;i++) {
+        int traffic=intersect[i].calculateTotalTraffic();
+        totalTraffic+=traffic;
+
+
+        //Find busiest intersection
+        if (traffic>busiestTraffic) {
+            busiestTraffic=traffic;
+            busiestID=intersect[i].id;
+
+        }
+        //Find least busy intersection
+        if (traffic<leastTraffic) {
+            leastTraffic=traffic;
+            leastBusyID=intersect[i].id;
+
+        }
+        //Count congestion categories
+        if (traffic<=40) {
+            low++;
+        }
+        else if (traffic<=100) {
+            medium++;
+        }
+        else if (traffic<=160) {
+            high++;
+        }
+        else {
+            critical++;
+        }
+
+    }
+    double averageTraffic = (double) totalTraffic / count;
+
+    cout << "\n========== TRAFFIC REPORT ==========" << endl;
+
+    cout << "Total Registered Intersections: " << count << endl;
+    cout << "Total Traffic: " << totalTraffic << " vehicles" << endl;
+    cout << "Average Traffic: " << averageTraffic << " vehicles" << endl;
+
+    cout << "\nBusiest Intersection: " << busiestID
+         << " (" << busiestTraffic << " vehicles)" << endl;
+
+    cout << "Least Busy Intersection: " << leastBusyID
+         << " (" << leastTraffic << " vehicles)" << endl;
+
+    cout << "\nCongestion Distribution:" << endl;
+    cout << "Low: " << low << endl;
+    cout << "Medium: " << medium << endl;
+    cout << "High: " << high << endl;
+    cout << "Critical: " << critical << endl;
+
+    cout << "====================================" << endl;
+
+}
 
