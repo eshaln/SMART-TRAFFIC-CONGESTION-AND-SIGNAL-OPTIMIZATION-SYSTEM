@@ -38,6 +38,14 @@ void registerEmergencyVehicle() {
 
     cout<<"Enter Emergency Vehicle ID: ";
     cin>>vehicleID;
+    
+    for (int i = 0; i < emergencyCount; i++) {
+
+        if (emergencyVehicle[i].vehicleID == vehicleID) {
+            cout << "Emergency Vehicle ID already exists!" << endl;
+            return;
+        }
+    }
 
     cout<<"Enter Vehicle Type  (Ambulance/FireTruck/Police) :";
     cin>>vehicleType;
