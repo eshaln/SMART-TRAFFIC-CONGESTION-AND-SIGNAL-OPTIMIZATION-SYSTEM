@@ -87,6 +87,7 @@ void Graph:: BFS(int start) {
     while(front<=rear) {
 
         int current=queue[front];
+        front++;
         cout<<intersect[current].id<<" ";
 
         Node* temp=head[current];
