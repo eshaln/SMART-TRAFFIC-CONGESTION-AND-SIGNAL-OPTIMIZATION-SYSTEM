@@ -4,9 +4,16 @@
 using namespace std;
 
 Graph::Graph(int v) {
-    vertices = v;
+    if (v <= 0 || v > MAX_VERTICES) {
+        cout << "Invalid graph capacity!" << endl;
+        vertices = 0;
+        head = NULL;
+        return;
+    }
 
-    head = new Node *[vertices];
+    vertices = v;
+    head = new Node*[vertices];
+
     for (int i = 0; i < vertices; i++) {
         head[i] = NULL;
     }
@@ -16,6 +23,15 @@ void Graph::addEdge(int source, int destination) {
     int sourceIndex = -1;
     int destinationIndex = -1;
 
+    if (head == NULL) {
+        cout << "Graph is not initialized!" << endl;
+        return;
+    }
+
+    if (count > vertices || count > 100) {
+        cout << "Graph capacity exceeded!" << endl;
+        return;
+    }
 
     for (int i = 0; i < count; i++) {
         if (intersect[i].id == source) {
