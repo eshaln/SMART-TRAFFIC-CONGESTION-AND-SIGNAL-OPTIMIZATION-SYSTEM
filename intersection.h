@@ -1,5 +1,5 @@
-#ifndef TRAFFICMANAGEMENT_H
-#define TRAFFICMANAGEMENT_H
+#ifndef INTERSECTION_H
+#define INTERSECTION_H
 
 #include <iostream>
 #include <string>
@@ -17,7 +17,6 @@ public:
     void findBusiestDirection();
     void classifyCongestion();
     void optimizeSignalTiming();
-    
 };
 
 // Global variables
