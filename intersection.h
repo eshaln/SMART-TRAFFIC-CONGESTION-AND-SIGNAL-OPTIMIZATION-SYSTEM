@@ -17,7 +17,7 @@ public:
     void findBusiestDirection();
     void classifyCongestion();
     void optimizeSignalTiming();
-    void generateTrafficReport();
+    
 };
 
 // Global variables
