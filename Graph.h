@@ -11,6 +11,7 @@ struct Node {
 
 class Graph {
 public:
+    static const int MAX_VERTICES = 100;
     int vertices;
     Node** head;
 
@@ -21,6 +22,7 @@ public:
     void BFS(int start);
     void DFS(int start);
     void DFS_Visit(int index, bool visited[]);
+    
 };
 
 #endif
