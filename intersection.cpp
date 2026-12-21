@@ -43,17 +43,17 @@ class Intersection {
         int highest = north;
         string direction = "North";
 
-        if (south > highest) {
+        if (south >= highest) {
             highest = south;
             direction = "South";
         }
 
-        if (east > highest) {
+        if (east >= highest) {
             highest = east;
             direction = "East";
         }
 
-        if (west > highest) {
+        if (west >= highest) {
             highest = west;
             direction = "West";
         }
@@ -126,13 +126,13 @@ void addIntersection() {
             return;
         }
     }
-    cout<<"Enter North Traffic : ";
+    cout<<"Enter North Traffic : "<<endl;
     cin>>n;
-    cout<<"Enter South Traffic : ";
+    cout<<"Enter South Traffic : "<<endl;
     cin>>s;
-    cout<<"Enter West Traffic : ";
+    cout<<"Enter West Traffic : "<<endl;
     cin>>w;
-    cout<<"Enter East Traffic : ";
+    cout<<"Enter East Traffic :"<<endl;
     cin>>e;
 
     if (n < 0 || s < 0 || w < 0 || e < 0) {
@@ -150,8 +150,8 @@ void display_all_Intersections() {
     if (count==0) {
         cout<<"No intersections found"<<endl;
         return;
-i
     }
+
     for (int i=0;i<count;i++) {
         cout<<"\n---------------------------\n";
         intersect[i].display_Traffic();
@@ -203,6 +203,11 @@ Intersection priorityQueue[100];
 int priorityCount = 0;
 
 void insertPriority(Intersection inter) {
+    if (priorityCount >= 100) {
+        cout << "Priority Queue is full!" << endl;
+        return;
+    }
+
     int i=priorityCount-1;
     while (i>=0 && priorityQueue[i].calculateTotalTraffic()<inter.calculateTotalTraffic()) {
         priorityQueue[i+1] = priorityQueue[i];
