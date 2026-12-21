@@ -35,6 +35,11 @@ EmergencyVehicle emergencyVehicle[100];
 int emergencyCount = 0;
 
 void registerEmergencyVehicle() {
+    if (emergencyCount >= 100) {
+        cout << "Emergency Vehicle List is full!" << endl;
+        return;
+    }
+
     int vehicleID, intersectionID;
     string vehicleType, direction;
 
@@ -44,7 +49,7 @@ void registerEmergencyVehicle() {
     if (vehicleID <= 0) {
         cout << "Invalid Emergency Vehicle ID" << endl;
         return;
-
+    }
     for (int i = 0; i < emergencyCount; i++) {
         if (emergencyVehicle[i].vehicleID == vehicleID) {
             cout << "Emergency Vehicle ID already exists!" << endl;
@@ -53,7 +58,7 @@ void registerEmergencyVehicle() {
 
         }
 
-    }
+    
 
     cout << "Enter Vehicle Type  (Ambulance/FireTruck/Police) :";
     cin >> vehicleType;
