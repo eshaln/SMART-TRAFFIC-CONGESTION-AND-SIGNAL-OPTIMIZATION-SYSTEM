@@ -29,6 +29,16 @@ int main() {
 
         cout << "\n Enter Choice : ";
         cin >> choice;
+
+        if (cin.fail()) {
+            cout << "Invalid Input! Please enter a number." << endl;
+
+            cin.clear();
+            cin.ignore(1000, '\n');
+
+            continue;
+        }
+        
         switch (choice) {
             case 1:
                 if (count < 100) {
