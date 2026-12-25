@@ -1,6 +1,6 @@
 # Smart Traffic Congestion and Signal Optimization System
 
-A C++-based Data Structures and Algorithms project designed to simulate traffic management at multiple road intersections. The system manages traffic data, analyzes congestion levels, optimizes traffic signal timings, prioritizes emergency vehicles, and represents road connectivity using graph data structures.
+A C++ based Data Structures and Algorithms project designed to simulate traffic management at multiple road intersections. The system manages traffic data, analyzes congestion levels, optimizes traffic signal timings, prioritizes emergency vehicles, and represents road connectivity using graph data structures.
 
 ## Overview
 
